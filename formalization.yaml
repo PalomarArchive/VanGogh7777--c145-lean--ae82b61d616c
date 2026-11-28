@@ -22,6 +22,7 @@ sources:
   authors:
   - Mark Gladden
   type: paper
+  id: https://raw.githubusercontent.com/VanGogh7777/c145-lean/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf
   relationship: formalizes
   location: C145 v0.7. Theorem 3 (§2.2 p. 3 and §4 pp. 4–5), Theorem 8 (§6.1 p. 7), explicit six-vertex
     source (§10 pp. 10–11), Lemma 6 (§5 p. 6, Eqs. 24–25), and Lemma 9 and Theorem 10 (§7 p. 8, including
@@ -110,7 +111,7 @@ review:
   - Model-based historical scientific review and private exact statement readback
   notes: The six formal statement heads and fixed interface declarations were checked against the prior
     exact v0.7 contexts. The November 25 manuscript review found no consequential statement-fidelity mismatch.
-    See the attached local validation record for the combined package.
+    The combined package was checked locally with Lean and NanoDa.
 alignment:
   namespace: C145
   statements:

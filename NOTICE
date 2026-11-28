@@ -4,7 +4,7 @@ Copyright 2026 Mark Gladden
 The Lean sources and the included C145 v0.7 manuscript PDF are licensed
 under Apache License 2.0. Mark Gladden is the responsible maintainer.
 
-This private combined package reuses C145 Lean source from the maintained
+This combined package reuses C145 Lean source from the maintained
 v0.7 release, commit 1cbb573976fe59833ffec12f7823c7799353e488.
 OpenAI Codex and ChatGPT Web Pro contributed to the research, proofs,
 Lean code, manuscript and review. Mathlib and the Lean toolchain are
