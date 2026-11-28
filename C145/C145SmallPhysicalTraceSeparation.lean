@@ -6,7 +6,6 @@ public import C145.C145PhysicalTraceResidue
 
 /-!
 C145: actual counting trace separates the ordinary H2 fiber through five modes.
-Compile-free source proposal: no elaboration or axiom audit executed here.
 
 The algebraic kernel permits arbitrary injective real residual rates, including
 one zero rate. The accepted X^2 P argument supplies the trace-polynomial zero.

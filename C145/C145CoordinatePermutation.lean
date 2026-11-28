@@ -14,7 +14,6 @@ public import Mathlib.Tactic.Ring
 
 /-!
 C145: actual finite-coordinate multiplication and one derived vertex permutation.
-Compile-free source proposal; no elaboration or axiom-printer execution here.
 
 All sums retain every vertex/mode in Fin (n+1), including the ground and n=0.
 Column orthonormality derives row completeness. Literal cubic equality derives

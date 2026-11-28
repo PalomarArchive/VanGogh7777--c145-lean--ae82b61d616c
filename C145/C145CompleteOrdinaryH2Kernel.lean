@@ -6,7 +6,6 @@ public import C145.C145H2GridResidueInverse
 
 /-!
 C145: complete ordinary, unshifted, fully symmetric residual H2 kernel.
-Compile-free source proposal; no elaboration or verification verdict.
 
 The imported actual numerator, Box, regular response, grid inverse and
 three-plane factorization are used unchanged. Coordinates are z=X 0,

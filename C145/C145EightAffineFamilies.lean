@@ -7,7 +7,7 @@ public import C145.C145PhysicalFrame
 
 /-!
 DRE6 Lemma 4.1: actual weighted physical necessity and exact whole-H2-fiber
-affinity. Compile-free source proposal: no elaboration or kernel verdict.
+affinity.
 All Pair sums include the ground output and the literal weights 1 / a(r)^2.
 Power inputs range only over Fin n; v0 is not a ground mode. Real division
 is totalized in the algebra. Nonzero overlaps enter physical necessity;

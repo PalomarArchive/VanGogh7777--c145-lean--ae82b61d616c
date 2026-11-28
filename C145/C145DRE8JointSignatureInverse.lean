@@ -335,11 +335,8 @@ theorem actual_calibrated_H2_joint_cubic_equality
   have hPhys : physicalDifference Q=rotateTensor (Matrix.of U) (groundZero (C1-C0)) := by
     rw [← hDiff]
     exact actual_frame_physical_difference U V hU
-  have hQ : Q.transpose*Q=1 := by
-    have h := columnOrthonormal_matrix (C145CoordinatePermutation.transport V U)
-      (C145CoordinatePermutation.transport_columnOrthonormal V U hV hU)
-    rw [C145CoordinatePermutation.transport_eq_matrix_mul_transpose] at h
-    exact h
+  have hQ : Q.transpose * Q = 1 :=
+    actual_frame_transport_orthogonal U V hU hV
   have hunit : ∀ i, ∑ v, Q i v=1 := actual_frame_common_unit U V c hU hV hGU hGV
   have hGround := physical_commonGround U V a c hU hV hGU hGV
   have hData : SamePositive rates (weightedTensor ar C0) (weightedTensor ar C1) :=

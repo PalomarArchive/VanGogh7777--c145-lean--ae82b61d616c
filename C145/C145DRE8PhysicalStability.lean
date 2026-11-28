@@ -28,11 +28,8 @@ theorem actual_full_physical_slice_rigidity
     delta^2 * tensorSq (C145PhysicalFrame.C V-C145PhysicalFrame.C U) ≤
       ((n+1:ℕ)+2:ℝ) * sliceSq (C145PhysicalFrame.C V-C145PhysicalFrame.C U) g := by
   let Q : Matrix (Fin (n+1)) (Fin (n+1)) ℝ := Matrix.of U*(Matrix.of V).transpose
-  have hQ : Q.transpose*Q=1 := by
-    have hh := columnOrthonormal_matrix (C145CoordinatePermutation.transport V U)
-      (C145CoordinatePermutation.transport_columnOrthonormal V U hV hU)
-    rw [C145CoordinatePermutation.transport_eq_matrix_mul_transpose] at hh
-    exact hh
+  have hQ : Q.transpose * Q = 1 :=
+    actual_frame_transport_orthogonal U V hU hV
   have hunit : ∀ i, ∑ v, Q i v=1 := actual_frame_common_unit U V c hU hV hGU hGV
   have hh := physical_slice_rigidity Q hQ hunit
     (fun r => (Matrix.of U).mulVec (g r)) delta hsep

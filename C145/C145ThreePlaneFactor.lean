@@ -16,10 +16,9 @@ public import Mathlib.Tactic.Ring
 /-!
 Concrete ordinary three-plane factor interface for C145.
 
-Compile-free candidate: no elaboration or kernel-verification claim is made.
 The indexing is z = X 0, x = X 1, y = X 2. The factors have the exact
 DRE4/DRE6 signs. This module starts from a polynomial plane identity;
-it does not yet construct a response numerator or prove a tensor kernel.
+the response numerator and tensor kernel are handled by downstream modules.
 -/
 
 noncomputable section

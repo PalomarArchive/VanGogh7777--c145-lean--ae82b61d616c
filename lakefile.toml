@@ -1,6 +1,7 @@
-name = "C145Pilot"
+name = "C145Combined"
 version = "0.1.0"
-defaultTargets = ["C145", "Solution", "SixVertexSolution"]
+defaultTargets = ["SolutionCombined", "AuditCombined"]
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
 
 [[require]]
 name = "mathlib"
@@ -8,24 +9,17 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
 
 [[lean_lib]]
-name = "C145"
+name = "ChallengeCombined"
 
 [[lean_lib]]
-name = "Challenge"
-roots = ["Challenge"]
+name = "CombinedModel"
 
 [[lean_lib]]
-name = "Solution"
-roots = ["Solution"]
+name = "SolutionCombined"
 
 [[lean_lib]]
-name = "SixVertexChallenge"
-roots = ["SixVertexChallenge"]
+name = "AuditCombined"
 
 [[lean_lib]]
-name = "SixVertexSolution"
-roots = ["SixVertexSolution"]
-
-[[lean_lib]]
-name = "Audit"
-roots = ["Audit"]
+name = "C145Proofs"
+globs = ["C145.+"]

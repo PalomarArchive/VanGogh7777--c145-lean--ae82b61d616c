@@ -1,44 +1,26 @@
-# Single-port graph identification in Lean
+# Six C145 v0.7 results in Lean
 
-This project accompanies *Graph identification from first- and second-order
-response in single-port reaction–diffusion systems*, by Mark Gladden. The
-[C145 v0.6 manuscript](paper/C145_v0.6.pdf) gives the response model and exact scope.
+This project accompanies Mark Gladden's [C145 v0.7 manuscript](paper/C145_v0.7.pdf).
+One [Comparator configuration](comparator-combined.json) checks the following six declarations.
 
-On a fixed positive horizon, apply a scalar input through a real cyclic port
-and observe the same port at the terminal time. Theorem 1 (§2.1, p. 2,
-Theorem A in Lean) assumes a source spectral band, port separation and
-contraction. Under those conditions, equality of the first and half-mixed
-second terminal derivatives at zero in all smooth supported directions
-determines the Laplacian and signed port up to one vertex permutation. The admissible competitor can have any finite size. Local
-response existence and its local C² dependence are included in the formal claim.
-The paper develops the local-response construction in Appendix D (pp. 14–15).
+| Result | Scope |
+|---|---|
+| Theorem 3 (§2.2, p. 3 and §4, pp. 4–5) | One through five source vertices, with any finite admissible cyclic competitor. The statement supplies actual local C² responses and identifies the generator, Laplacian and signed port from terminal jets. |
+| Theorem 8 (§6.1, p. 7) | Joint quadratic-Krylov signature separation, nonground band and strict contraction in a genuine oriented source frame. Actual local C² responses and frame existence are included. |
+| Explicit six-vertex source (§10, pp. 10–11) | Literal weights and signed port at decay one, with actual responses continuous at zero. Equality of the full weight matrices additionally requires zero competitor diagonal. |
+| Lemma 6 (§5, p. 6) | Slice control of physical multiplication-tensor differences with a common unit and certified signature gap. |
+| Lemma 9 (§7, p. 8) | Exact ideal positive-grid kernel on the symmetric ground-zero space, with 2N−1 positive, distinct nodes on each axis. |
+| Theorem 10 (§7, p. 8) | Stability and attained positive least gain at exact fixed calibration with the kernel-bundle bound and strict contraction. |
 
-The second comparison identifies **one explicit six-vertex graph** in §10
-(pp. 10–11), with literal weights and a fixed signed port at decay one. Its response hypotheses
-and terminal derivative data are explicit. It also gives edge-weight
-equality when the competitor has zero diagonal weights. The manuscript's
-general rooted-six corollary has an analytic proof in Appendix A (p. 12).
+The broader rooted-six claim, the nullity-dimension count, the sharper
+criterion and the finite-data size-cap corollary retain their analytic scope.
+The separate [registered Theorem 1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000058&version=1)
+covers the original graph result under its own source criterion.
 
-The proof library contains all 71 mathematical modules in C145 v0.6, 57 from the main AbPh branch and 14 additional modules for the
-explicit six-vertex source. `Challenge.lean` and `Solution.lean` compare
-Theorem A, whose dependency closure has 39 modules.
-`SixVertexChallenge.lean` and `SixVertexSolution.lean` compare the explicit
-case separately. `Audit.lean` is the generated axiom-reporting driver,
-outside the proof count.
+Build the Solution and audit with `lake build SolutionCombined AuditCombined`.
+The standalone Challenge has six deliberate proof holes. Run the comparison
+in an isolated checkout with `lake comparator --config comparator-combined.json`.
 
-Use the pinned Lean and Mathlib versions. Run
-`lake build` and use separate fresh checkouts for
-`lake --json comparator --config comparator.json` and
-`lake --json comparator --config comparator-six-vertex.json`. Each
-Challenge intentionally contains one theorem hole. The default build
-targets the proof library and the two Solution modules. The audit is
-available as the separate `Audit` target.
-
-Mark Gladden designed and directed the AbPh research process, including
-its catalyst concept, pipeline and prompting, and maintains this release.
-OpenAI models developed the mathematics and manuscript and wrote the Lean
-proofs. The work was checked by Lean and reviewed by AI models. See
-`formalization.yaml` for scope and provenance.
-
-[Validation record](VALIDATION.md) describes the two local Comparator checks and the
-separate Lean Pool evidence.
+The Lean code and included PDF use [Apache-2.0](LICENSE). Mark Gladden is
+the responsible maintainer. See [NOTICE](NOTICE) and the
+[formalization metadata](formalization.yaml) for source and AI attribution.

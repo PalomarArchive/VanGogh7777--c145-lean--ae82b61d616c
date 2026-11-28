@@ -17,7 +17,7 @@ public import Mathlib.Tactic.Order
 
 /-!
 C145 ordinary residual H2: actual finite numerator, regular positive data,
-and the n <= 3 injection join. Compile-free source proposal only.
+and the n <= 3 injection join.
 
 Coordinates are z=X 0, x=X 1, y=X 2, exactly as in C145ThreePlaneFactor.
 E i j k means the x-input, y-input, z-output coefficient. All three slots

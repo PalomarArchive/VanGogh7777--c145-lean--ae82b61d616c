@@ -20,9 +20,8 @@ public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 @[expose] public section
 
 /-!
-C145 exact U1 compile-free construction. Status UNKNOWN_UNCOMPILED.
-All eight unchanged frozen U1 targets have candidate proof bodies below.
-No elaboration, kernel, source-fidelity acceptance, or axiom verdict is asserted.
+C145 exact U1 local-response construction for the eight frozen targets.
+The pinned v0.7 release build includes this module.
 The nonlinear solution is constructed by a local inverse and linked to the ODE
 by FTC in both directions; the ordinary second derivative is derived explicitly.
 -/
@@ -1270,8 +1269,6 @@ theorem actual_response_variations {n : ℕ} {T : ℝ} (hT : 0 < T)
       simp_rw [hscalar]
       rw [hquad, hJsecond g]
       ring
-
--- Inert audit requests: no axiom printer has run in this workspace.
 
 end C145.ActualResponse
 end

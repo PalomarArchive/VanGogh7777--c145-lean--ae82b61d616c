@@ -6,7 +6,6 @@ public import C145.C145CompleteOrdinaryH2Kernel
 
 /-!
 C145: actual receiving Lagrange moments of the unique admissible H2 quotient.
-Frozen compile-free source proposal. No elaboration or acceptance is claimed.
 
 All accepted definitions and sources are imported unchanged. Coordinates are
 z=X 0, x=X 1, y=X 2; gridResidue rates R i j k evaluates R at

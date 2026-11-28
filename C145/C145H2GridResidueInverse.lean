@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Polynomial.Eval.Degree
 
 /-!
 C145 ordinary H2: actual fixed-three-variable grid unisolvence and the
-literal numerator/residue inverse. Compile-free source proposal only.
+literal numerator/residue inverse.
 
 The public polynomial domain is the accepted support predicate Box n F.
 The n=0 case is retained separately. Coordinates remain z=X 0, x=X 1,
@@ -17,8 +17,8 @@ additive nonresonance, supplied reconstruction nor supplied grid uniqueness
 occurs as a premise. The accepted numerator, gap product, Box, tensor symmetry
 and polynomial symmetry definitions are imported unchanged.
 
-This module does not yet join Xi quotients to the response kernel, derive
-moment cancellations or assert any physical/continuum recovery theorem.
+The results here concern only the residue grid. The response-kernel join,
+moment cancellations and physical inverse are handled separately.
 -/
 
 noncomputable section

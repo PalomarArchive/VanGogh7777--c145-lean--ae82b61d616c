@@ -17,7 +17,6 @@ public import Mathlib.Tactic.Ring
 
 /-!
 C145: literal finite H1 data determine visible simple positive modes.
-Compile-free source proposal; no elaboration or axiom printer has been run.
 
 The two finite sizes start unrelated. Each rate family's injection, positive
 rates, and each residue's nonvanishing are explicit source-class assumptions.

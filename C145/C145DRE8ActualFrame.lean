@@ -20,6 +20,19 @@ theorem columnOrthonormal_matrix (U : Fin (n+1) → Fin (n+1) → ℝ)
   ext i j
   exact hU i j
 
+/-- The change of coordinates between two column-orthonormal frames
+has orthonormal columns. -/
+theorem actual_frame_transport_orthogonal
+    (U V : Fin (n + 1) → Fin (n + 1) → ℝ)
+    (hU : C145PhysicalFrame.ColumnOrthonormal U)
+    (hV : C145PhysicalFrame.ColumnOrthonormal V) :
+    (Matrix.of U * (Matrix.of V).transpose).transpose *
+      (Matrix.of U * (Matrix.of V).transpose) = 1 := by
+  have h := columnOrthonormal_matrix (C145CoordinatePermutation.transport V U)
+    (C145CoordinatePermutation.transport_columnOrthonormal V U hV hU)
+  rw [C145CoordinatePermutation.transport_eq_matrix_mul_transpose] at h
+  exact h
+
 theorem rotateTensor_sub {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : Matrix ι ι ℝ) (A B : ι → ι → ι → ℝ) :
     rotateTensor U (A-B) = rotateTensor U A - rotateTensor U B := by

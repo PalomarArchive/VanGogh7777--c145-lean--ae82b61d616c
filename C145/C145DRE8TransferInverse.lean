@@ -88,33 +88,16 @@ theorem actual_H1_H2_theoremA_vertex_identification {m n : ℕ}
     exact lt_trans hμ (hAbove0 i)
   have hFull : C145.H2.fullRates μ r0 = rates0 :=
     fullRates_eq_own μ rates0 hRateGround0
-  have hA : (fun i => a1 (e i)) = a0 := funext heOverlaps
-  have hLam : (fun i => rates1 (e i)) = rates0 := funext heRates
-  have hT : C145PhysicalFrame.T Q1e a0 =
-      (fun i j k => C145PhysicalFrame.T Q1 a1 (e i) (e j) (e k)) := by
-    funext i j k
-    simpa only [Q1e, hA] using tensor_columnReindex Q1 a1 e i j k
-  have hAlignedResponse : ∀ s t : ℝ,
-      C145.H2.H rates0 (C145PhysicalFrame.T Q1e a0) s t =
-        C145.H2.H rates1 (C145PhysicalFrame.T Q1 a1) s t := by
-    intro s t
-    have h := H_modal_reindex rates1 (C145PhysicalFrame.T Q1 a1) e s t
-    rw [hLam, ← hT] at h
-    exact h
+  have hHOwn := samePositive_columnReindex Q0 Q1 rates0 rates1 a0 a1 e
+    heRates heOverlaps hH2
   have hHAligned : C145.H2.SamePositive (C145.H2.fullRates μ r0)
       (C145PhysicalFrame.T Q0 a0) (C145PhysicalFrame.T Q1e a0) := by
-    intro s t hs ht
-    rw [hFull]
-    exact (hH2 s t hs ht).trans (hAlignedResponse s t).symm
+    rwa [hFull]
   have hPos0 : ∀ i, 0<rates0 i := by
     intro i
     rcases Fin.eq_zero_or_eq_succ i with hi | ⟨j,hj⟩
     · rw [hi,hRateGround0]; exact hμ
     · rw [hj]; exact hμ.trans (hAbove0 j)
-  have hHOwn : C145.H2.SamePositive rates0
-      (C145PhysicalFrame.T Q0 a0) (C145PhysicalFrame.T Q1e a0) := by
-    rw [← hFull]
-    exact hHAligned
   have hConstant : c0=c1 := signed_ground_from_actual_H2 μ hμ rates0 hRates0 hPos0
     hRateGround0 Q0 Q1e a0 c0 c1 hQ0 hQ1e hGround0 hG1ePre ha0 hHOwn
   have hG1e : ∀ v, Q1e v 0=c0 := by
@@ -133,46 +116,14 @@ theorem actual_H1_H2_theoremA_vertex_identification {m n : ℕ}
   have hRows : ∀ (v i : Fin (m + 1)), Q1 (π v) (e i) = Q0 v i := by
     intro v i
     exact hRowsRaw v i
-  have hGenerator : ∀ (v u : Fin (m + 1)),
-      C145CoordinatePermutation.spectralGenerator rates1 Q1 (π v) (π u) =
-        C145CoordinatePermutation.spectralGenerator rates0 Q0 v u := by
-    intro v u
-    unfold C145CoordinatePermutation.spectralGenerator
-    congr 1
-    calc
-      (∑ j, rates1 j * Q1 (π v) j * Q1 (π u) j) =
-          ∑ i, rates1 (e i) * Q1 (π v) (e i) * Q1 (π u) (e i) :=
-        (e.sum_comp (fun j => rates1 j * Q1 (π v) j * Q1 (π u) j)).symm
-      _ = ∑ i, rates0 i * Q0 v i * Q0 u i := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        rw [heRates i, hRows v i, hRows u i]
-  have hPort : ∀ v : Fin (m + 1), b1 (π v) = b0 v := by
-    intro v
-    have hReconstruct1 := congrFun (spectralPort_modalOverlap Q1 b1 hQ1) (π v)
-    have hReconstruct0 := congrFun (spectralPort_modalOverlap Q0 b0 hQ0) v
-    change (∑ j, a1 j * Q1 (π v) j) = b1 (π v) at hReconstruct1
-    change (∑ i, a0 i * Q0 v i) = b0 v at hReconstruct0
-    calc
-      b1 (π v) = ∑ j, a1 j * Q1 (π v) j := hReconstruct1.symm
-      _ = ∑ i, a1 (e i) * Q1 (π v) (e i) :=
-        (e.sum_comp (fun j => a1 j * Q1 (π v) j)).symm
-      _ = ∑ i, a0 i * Q0 v i := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        rw [heOverlaps i, hRows v i]
-      _ = b0 v := hReconstruct0
+  obtain ⟨hGenerator, hPort, hL⟩ :=
+    spectralTransport_of_rows μ Q0 Q1 rates0 rates1 b0 b1 hQ0 hQ1 e π
+      heRates heOverlaps hRows
   have hMeans : (∑ v,b0 v)=(∑ v,b1 v) := by
     calc
       _ = ∑ v,b1 (π v) := by
         apply Finset.sum_congr rfl; intro v hv; exact (hPort v).symm
       _ = _ := Equiv.sum_comp π b1
-  have hL : ∀ (v u : Fin (m + 1)),
-      C145CoordinatePermutation.decayLaplacian μ rates1 Q1 (π v) (π u) =
-        C145CoordinatePermutation.decayLaplacian μ rates0 Q0 v u := by
-    intro v u
-    simp only [C145CoordinatePermutation.decayLaplacian, hGenerator,
-      π.apply_eq_iff_eq]
   exact ⟨e, rfl, heGround, heRates, heOverlaps, hConstant, hMeans,
     π, hDelta, hRows, hGenerator, hPort, hL⟩
 

@@ -6,7 +6,6 @@ public import C145.C145ReceivingLagrangeMoments
 
 /-!
 DRE6 Lemma 3.1 on the actual complete ordinary residual H2 kernel.
-Compile-free source proposal; no elaboration or verification verdict.
 The receiving moments are those of V = gridResidue rates R, never Res rates R.
 Only rate injectivity is used in the actual kernel joins. Positivity occurs
 solely in the positive-data corollaries. Ground extension is literally zero

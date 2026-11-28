@@ -19,7 +19,6 @@ public import Mathlib.Tactic.Ring
 
 /-!
 C145: actual finite coincident-pulse data calibrate the signed ground column.
-This is a compile-free source proposal. No elaboration or axiom output is claimed.
 
 The heat action is a finite vertex-space formula, and B is its literal integral
 with a vertexwise square. Its tensor expansion and its large-time limit are

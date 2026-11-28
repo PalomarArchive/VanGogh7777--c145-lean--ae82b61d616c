@@ -10,8 +10,7 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-Compile-free source proposal for C145, Original--DRE6+CRITIC1.
-No compiler, dependency query, or axiom-printer execution has been performed.
+Finite counting-metric identities for C145, Original--DRE6+CRITIC1.
 
 `Fin (n + 1)` indexes both vertices and modes. Mode zero is retained in every
 contraction, even when `n = 0`. These are finite counting-metric identities.

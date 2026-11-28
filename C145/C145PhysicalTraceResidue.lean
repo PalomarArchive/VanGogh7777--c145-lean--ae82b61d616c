@@ -8,7 +8,6 @@ public import Mathlib.Algebra.Polynomial.BigOperators
 
 /-!
 C145: literal physical counting trace on the actual ordinary H2 residue fiber.
-Frozen compile-free source: no elaboration, compiler, or axiom audit executed.
 
 Coordinates are z=X 0, x=X 1, y=X 2; Res i j k uses [-rate k,-rate i,-rate j].
 The oriented di is product_h!=i (rate h-rate i). All divisions are totalized.

@@ -1,86 +1,159 @@
 version: v0.4
 project:
-  name: Exact single-port graph identification from two response derivatives
-  description: >-
-    For connected symmetric nonnegatively weighted graphs with known positive
-    decay and a cyclic signed port, local responses to continuous time inputs
-    exist and have two derivatives at zero. In the separated-port spectral-band
-    and contraction regime of Theorem A, equality of the first and half-mixed
-    second terminal derivatives in all smooth compactly supported directions
-    on one fixed positive horizon determines the source graph Laplacian and
-    signed port up to the same vertex permutation. The admissible competitor
-    can have any finite size. The spectral-band and contraction conditions
-    apply to the source.
+  name: Graph identification and calibrated tensor estimates for single-port reaction–diffusion
+  description: Six results from C145 v0.7 on original-graph identification, physical tensor slices, and
+    ideal positive-transfer calibration.
   authors:
-    - Mark Gladden
+  - Mark Gladden
   license: Apache-2.0
   responsible_maintainers:
-    - Mark Gladden
+  - Mark Gladden
 classification:
-  arxiv: [math.OC, math.CO]
-  msc2020: ['93B30', '05C50']
+  arxiv:
+  - math.OC
+  msc2020:
+  - 93B30
+  - 05C50
+  - 15A69
+  - 15A29
 sources:
-  - title: Graph identification from first- and second-order response in single-port reaction–diffusion systems
-    authors:
-      - Mark Gladden
-    type: original-proof
-    relationship: other
-    location: 'C145 v0.6, Theorem 1 (§2.1, p. 2, Theorem A in Lean) and Appendix D (pp. 14–15); §10 (pp. 10–11) for the explicit six-vertex result; paper/C145_v0.6.pdf'
-    note: The companion PDF is the C145 v0.6 source manuscript.
-  - title: Data-driven quadratic modeling in the Loewner framework from input-output time-domain measurements
-    id: 'https://doi.org/10.1137/22M153567X'
-    relationship: background
-    note: Background for the quadratic Volterra representation.
+- title: Graph identification from first- and second-order response in single-port reaction–diffusion
+    systems
+  authors:
+  - Mark Gladden
+  type: paper
+  relationship: formalizes
+  location: C145 v0.7. Theorem 3 (§2.2 p. 3 and §4 pp. 4–5), Theorem 8 (§6.1 p. 7), explicit six-vertex
+    source (§10 pp. 10–11), Lemma 6 (§5 p. 6, Eqs. 24–25), and Lemma 9 and Theorem 10 (§7 p. 8, including
+    Eqs. 40–41). Approved exact PDF is paper/C145_v0.7.pdf.
+  note: States the six selected graph, tensor and grid claims with their distinct premises.
+- title: Data-driven quadratic modeling in the Loewner framework from input-output time-domain measurements
+  authors:
+  - D. S. Karachalios
+  - I. V. Gosea
+  - L. Gkimisis
+  - A. C. Antoulas
+  type: paper
+  id: https://doi.org/10.1137/22M153567X
+  relationship: background
+  note: The quadratic Volterra representation provides background for extracting modal data from the second
+    response.
+- title: Inverse problems for discrete heat equations and random walks for a class of graphs
+  authors:
+  - E. Blåsten
+  - H. Isozaki
+  - M. Lassas
+  - J. Lu
+  type: paper
+  id: https://doi.org/10.1137/21M1439936
+  relationship: background
+  note: Related heat-response graph identification with different observation and geometric hypotheses.
+- title: Orthogonal and unitary tensor decomposition from an algebraic perspective
+  authors:
+  - A. Boralevi
+  - J. Draisma
+  - E. Horobeţ
+  - E. Robeva
+  type: paper
+  id: https://doi.org/10.1007/s11856-017-1588-6
+  relationship: background
+  note: Orthogonal decomposition describes the geometry of the physical multiplication tensors.
+- title: Perturbation bounds for (nearly) orthogonally decomposable tensors with statistical applications
+  authors:
+  - A. Auddy
+  - M. Yuan
+  type: paper
+  id: https://doi.org/10.1093/imaiai/iaac033
+  relationship: background
+  note: Related tensor perturbation bounds give context for C145’s fixed-calibration stability estimate.
+- title: An inverse problem on eigenfunction triple products
+  authors:
+  - C. Schildkraut
+  - R. Speciel
+  type: paper
+  id: https://arxiv.org/abs/2609.16399v1
+  relationship: background
+  note: The manuscript's reference [9] reconstructs weighted graphs from the full spectrum and eigenfunction
+    triple products. C145 derives the relevant multiplication data from terminal responses under the selected
+    source criteria.
 status:
-  scope: >-
-    The Comparator target is Theorem A and existence of the two local C2
-    responses. The exact observations, source separation and contraction are
-    explicit. All 71 accepted proof sources accompany the manuscript.
-    A separate comparison checks identification of one explicit six-vertex
-    source at decay one. The general rooted-six corollary remains analytic.
+  scope: Theorem 3 bounds the source size. Theorem 8 uses a genuine oriented source frame, non-ground
+    band, gap and strict joint contraction. Both use actual local C² response existence and terminal-jet
+    equality against finite admissible cyclic competitors at common known positive damping. The explicit
+    six-vertex theorem uses fixed decay one and literal source data, with compared responses continuous
+    at zero. Tensor scopes include common-unit slice rigidity, the exact ideal positive-grid kernel on
+    the symmetric ground-zero space, and fixed signed ground, positive rates and overlaps, a kernel-bundle
+    bound and strict contraction for stability and its attained least gain.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
 automation:
   methods:
-    - method: agent
-      models: []
-      framework: OpenAI Codex and ChatGPT Web Pro
-      tool_setup: Lean and Mathlib for formal development and historical verification.
-      prompting_notes: OpenAI models developed the mathematics and manuscript, wrote the Lean proofs, and reviewed the work.
-  notes: Mark Gladden designed and directed the AbPh research process, including its catalyst concept, pipeline and prompting, and maintains the formalization.
+  - method: agent
+    models: []
+    framework: OpenAI Codex and ChatGPT Web Pro
+    tool_setup: Lean and Mathlib for formal development and historical verification.
+    prompting_notes: Models contributed to research, proofs, Lean code, writing and criticism.
+  notes: Mark Gladden directed the research and manuscript preparation and is responsible for the work.
 fidelity:
-  divergences: >-
-    The Lean surface states local existence and quantifies over actual C2
-    response maps. It uses a closed enclosing spectral band, a positive
-    lower bound on the source port gap and the exact squared contraction
-    criterion. It permits unnormalized cyclic real ports and uses finite
-    index sets to state the simultaneous relabeling.
+  divergences: The graph statements permit unnormalized cyclic real ports. The joint-signature statement
+    uses an enclosing band and a certified gap lower bound. The finite explicit instance uses the separate
+    literal six-vertex data. The tensor grid uses ideal transfer values and independently distinct positive
+    nodes on each axis. The general rooted-six argument, nullity-dimension count, sharper criterion and
+    finite-data size-cap corollary remain analytic. The graph wrappers allow nonnegative diagonal weights,
+    which cancel in the Laplacian. The six-vertex statement recovers the full weight matrix only under
+    zero competitor diagonal. Theorem 10 uses ideal transfer samples and does not give a finite-time noisy-data
+    bound.
 review:
   status: agent-reviewed
   reviewers:
-    - GPT-6.1 Sol requested for the historical joined proof review
-  notes: >-
-    Model-based checks covered the manuscript and historical proof scope.
-    There has been no human mathematical verification or external peer review.
-    The pinned Lean 4.36.0 pilot passed Comparator for Theorem 1 (Theorem A in
-    Lean) and the explicit six-vertex theorem. Lean and NanoDa passed for
-    both targets. The v0.6 Palomar package reuses those exact compiler
-    inputs. A separate, later Lean Pool port passed local build, lint,
-    signature and axiom checks, and both Solution harnesses compiled.
-    The November 25 Web Pro review found no consequential statement-fidelity
-    mismatch. The historical joined-review receipt did not report the
-    effective runtime model. See VALIDATION.md for the scope and chronology.
+  - Model-based historical scientific review and private exact statement readback
+  notes: The six formal statement heads and fixed interface declarations were checked against the prior
+    exact v0.7 contexts. The November 25 manuscript review found no consequential statement-fidelity mismatch.
+    See the attached local validation record for the combined package.
 alignment:
-  namespace: C145Pilot
+  namespace: C145
   statements:
-    - source: "C145 v0.6, Theorem 1 (§2.1, p. 2, Theorem A in Lean) and Appendix D (pp. 14–15)"
-      lean: C145Pilot.theoremA
-      module: Solution
-      status: proved
-      note: The solution combines the accepted original-graph inverse and local response existence.
-    - source: "C145 v0.6, §10 (pp. 10–11), separate explicit six-vertex source"
-      lean: C145SixVertexPilot.explicitSixVertexIdentification
-      module: SixVertexSolution
-      status: proved
-      note: A separate Comparator configuration checks one graph with literal weights and signed port. The actual compared responses are continuous at zero.
+  - source: C145 v0.7, Theorem 3 (§2.2, p. 3; proof §4, pp. 4–5)
+    lean: C145V07.Graph.smallSourceIdentification
+    module: SolutionCombined
+    status: proved
+    note: The arbitrary-size admissible competitor has the same size and one relabeling matches the generator,
+      Laplacian and signed port.
+  - source: C145 v0.7, Theorem 8 (§6.1, p. 7)
+    lean: C145V07.Graph.jointSignatureIdentification
+    module: SolutionCombined
+    status: proved
+    note: The literal residual and signature contraction applies in any genuine oriented source eigenframe.
+  - source: C145 v0.7, §10 (pp. 10–11), separate explicit six-vertex source
+    lean: C145SixVertexPilot.explicitSixVertexIdentification
+    module: SolutionCombined
+    status: proved
+    note: One graph with literal weights and signed port at decay one. Both actual compared responses
+      are continuous at zero. Full matrix equality requires zero competitor diagonal. The exact literal
+      data are in the v0.7 companion Lean port.
+  - source: C145 v0.7, Lemma 6 (§5, p. 6)
+    lean: C145V07.Tensor.physical_slice_rigidity
+    module: SolutionCombined
+    status: proved
+    note: The squared signature gap may be represented by any certified lower bound.
+  - source: C145 v0.7, Lemma 9 (§7, p. 8)
+    lean: C145V07.Tensor.positive_grid_kernel
+    module: SolutionCombined
+    status: proved
+    note: The kernel identity holds inside the symmetric ground-zero space for independently distinct
+      positive nodes on each axis.
+  - source: C145 v0.7, Theorem 10 (§7, p. 8)
+    lean: C145V07.Tensor.fixed_calibration_stability
+    module: SolutionCombined
+    status: proved
+    note: The bound and the attained positive least measurement gain retain the stated exact-calibration
+      and kernel-bundle premises.
+related_formalizations:
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000058&version=1
+  relationship: builds-on
+  note: The existing C145 v0.6 entry records Theorem 1 under its own spectral-band, separation and contraction
+    criteria. This configuration covers six other results and reuses the accepted C145 proof library.
+acknowledgements: Lean, Mathlib, and the upstream C145 Lean work directed by Mark Gladden. OpenAI Codex
+  and ChatGPT Web Pro contributed to the mathematical development, formal proofs and manuscript. The separately
+  scoped Phaedrus six-vertex extension supplies the literal six-vertex proof used here.
