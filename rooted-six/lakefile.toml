@@ -1,0 +1,35 @@
+name = "C145RootedSix"
+version = "0.1.0"
+defaultTargets = ["SolutionRooted"]
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "C145Proofs"
+globs = ["C145.+"]
+
+[[lean_lib]]
+name = "ChallengeRooted"
+
+[[lean_lib]]
+name = "RootedContraction"
+
+[[lean_lib]]
+name = "RootedGraph"
+
+[[lean_lib]]
+name = "RootedModel"
+
+[[lean_lib]]
+name = "RootedTransfer"
+
+[[lean_lib]]
+name = "SolutionRooted"
+
+[[lean_lib]]
+name = "AuditRooted"
+

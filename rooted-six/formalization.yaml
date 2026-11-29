@@ -1,0 +1,59 @@
+version: v0.4
+project:
+  name: Exact terminal-jet identification of rooted six-vertex graphs
+  description: >-
+    First and mixed-second terminal response jets identify an admissible rooted source
+    of up to six vertices, including the signed port, among arbitrary admissible finite competitors.
+  authors:
+  - name: Mark Gladden
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+  license: Apache-2.0
+classification:
+  arxiv: [math.OC]
+  msc2020: [93B30, 05C50, 15A69]
+sources:
+- type: paper
+  title: Graph identification from first- and second-order response in single-port reaction–diffusion systems
+  authors:
+  - name: Mark Gladden
+  id: https://raw.githubusercontent.com/VanGogh7777/c145-lean/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf
+  location: C145 v0.7, Corollary 4, Section 2.2 p. 3 and Appendix A p. 12
+  relationship: formalizes
+  note: The paper's Eq. (4) gives the ordinary terminal data. Appendix A proves that the port sign and rootedness are determined by the actual second kernel.
+- type: paper
+  title: An inverse problem on eigenfunction triple products
+  authors:
+  - C. Schildkraut
+  - R. Speciel
+  id: https://arxiv.org/abs/2609.16399v1
+  relationship: background
+  note: Reference [9] reconstructs weighted graphs from spectrum and multiplication data. The terminal-jet theorem derives the needed data in the rooted class.
+status:
+  scope: >-
+    The source is an admissible signed coordinate port on at most six vertices. The competitor is connected,
+    symmetric, normalized and cyclic, with common known positive damping. Identification uses one vertex
+    permutation for the generator, port and Laplacian and includes actual local C² response existence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    framework: AbPh and Codex proof development
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: Focused finite algebra, response and graph joins use the bound C145 proof library.
+review:
+  status: agent-reviewed
+  notes: The formalization uses the exact signed coordinate and terminal-jet models.
+alignment:
+  statements:
+  - source: C145 v0.7, Corollary 4, Section 2.2 p. 3 and Appendix A p. 12
+    lean: C145V07.Graph.rootedSourceIdentification
+    module: SolutionRooted
+    status: proved
+related_formalizations:
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000088&version=1
+  relationship: builds-on
+  note: The earlier registration contains general identification through five vertices and a fixed six-vertex source. The rooted theorem adds the universal sixth-vertex conclusion after recovering rootedness from the data.

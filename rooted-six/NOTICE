@@ -1,0 +1,8 @@
+C145 v0.7, Corollary 4
+Copyright 2026 Mark Gladden
+
+The C145 manuscript and AbPh-owned Lean code in this package are available
+under the Apache License, Version 2.0. Mark Gladden (VanGogh7777) directs
+the research and is the responsible maintainer. AI contributed to the
+scientific development, formal proofs and verification. Preserve the
+attribution for Lean, Mathlib and their respective dependencies.

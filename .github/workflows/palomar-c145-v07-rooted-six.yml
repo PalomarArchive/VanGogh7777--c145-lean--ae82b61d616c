@@ -1,0 +1,19 @@
+name: Palomar preflight for C145 v0.7 Corollary 4
+'on':
+  push:
+    branches:
+      - palomar/c145-v0.7-rooted-six
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
+      request_id: c145v07root1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"rooted-six","comparator_config_path":"rooted-six/comparator.json","formalization_metadata_path":"rooted-six/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

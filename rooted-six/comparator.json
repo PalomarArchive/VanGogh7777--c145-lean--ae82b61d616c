@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeRooted",
+  "solution_module": "SolutionRooted",
+  "theorem_names": [
+    "C145V07.Graph.rootedSourceIdentification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
